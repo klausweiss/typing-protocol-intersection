@@ -12,7 +12,7 @@ See the [examples](#examples) section below.
 
 ## Supported versions
 
-The plugin supports python 3.11 up to 3.15 and mypy >= 1.5.0 and <= 2.4.x.
+The plugin supports python 3.11 up to 3.15 and mypy >= 1.5.0 and <= 2.5.x.
 
 ## Installation
 
@@ -40,11 +40,14 @@ plugins = typing_protocol_intersection.mypy_plugin
 from typing import Protocol
 from typing_protocol_intersection import ProtocolIntersection as Has
 
+
 class X(Protocol):
     x: str
 
+
 class Y(Protocol):
     y: str
+
 
 def foo(xy: Has[X, Y]) -> None:
     # Note xy implements both X and Y, not just one of them
@@ -60,13 +63,17 @@ from types import SimpleNamespace
 from typing import Protocol, Generic, TypeVar, Dict
 from typing_protocol_intersection import ProtocolIntersection as Has
 
+
 class X(Protocol):
     x: str
+
 
 class Y(Protocol):
     y: str
 
+
 T = TypeVar("T")
+
 
 class Builder(Generic[T]):
     def __init__(self) -> None:
@@ -84,19 +91,24 @@ class Builder(Generic[T]):
     def build(self) -> T:
         return SimpleNamespace(**self._d)  # type: ignore
 
+
 class DesiredObject(X, Y, Protocol):
     pass
+
 
 def get_x_y_1(o: DesiredObject) -> None:
     print(f"{o.x=}; {o.y=}")
 
+
 def get_x_y_2(o: Has[X, Y]) -> None:
     print(f"{o.x=}; {o.y=}")
+
 
 def main() -> None:
     valid_o = Builder().with_x().with_y().build()
     get_x_y_1(valid_o)
     get_x_y_2(valid_o)
+
 
 if __name__ == "__main__":
     main()
@@ -117,13 +129,17 @@ from types import SimpleNamespace
 from typing import Protocol, Generic, TypeVar, Dict
 from typing_protocol_intersection import ProtocolIntersection as Has
 
+
 class X(Protocol):
     x: str
+
 
 class Y(Protocol):
     y: str
 
+
 T = TypeVar("T")
+
 
 class Builder(Generic[T]):
     def __init__(self) -> None:
@@ -141,19 +157,24 @@ class Builder(Generic[T]):
     def build(self) -> T:
         return SimpleNamespace(**self._d)  # type: ignore
 
+
 class DesiredObject(X, Y, Protocol):
     pass
+
 
 def get_x_y_1(o: DesiredObject) -> None:
     print(f"{o.x=}; {o.y=}")
 
+
 def get_x_y_2(o: Has[X, Y]) -> None:
     print(f"{o.x=}; {o.y=}")
+
 
 def main() -> None:
     valid_o = Builder().with_x().build()  # <-- note no .with_y()
     get_x_y_1(valid_o)
     get_x_y_2(valid_o)
+
 
 if __name__ == "__main__":
     main()

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.8
+
+Add support for mypy==2.5.x.
+
 ## 0.6.7
 
 - Add support for mypy==2.4.x.
